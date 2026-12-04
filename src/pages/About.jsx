@@ -1,0 +1,14 @@
+import { ArrowRight } from 'lucide-react'
+
+export default function About({openRegistration}){
+  return <div className="inner-page about-page">
+    <section className="page-hero"><span className="eyebrow-cosmic">ABOUT THE FESTIVAL</span><h1>IDEAS THAT INSPIRE.<br/><em>INNOVATION THAT MATTERS.</em></h1><p>Technology becomes meaningful when curiosity meets collaboration.</p><button className="gold-button" onClick={()=>document.getElementById('envision-about')?.scrollIntoView({behavior:'smooth'})}>EXPLORE ENVISION <ArrowRight/></button></section>
+    <section className="stat-frame">{[['6','Domains'],['₹1.5L','Prize Pool'],['2','Rounds']].map(([n,l])=><div key={l}><strong>{n}</strong><span>{l}</span></div>)}</section>
+    <section id="envision-about" className="split-section"><div><span className="eyebrow-cosmic">TECHALFA 2.0</span><h2>Biggest Tech Fest</h2><p>TechAlfa 2.0 brings students together through learning, creation, competition, and collaboration.</p></div><div className="framed-image"><div>TECHALFA 2.0</div><span>Exploration · Creation · Impact</span></div></section>
+    <section className="legacy-section"><span className="eyebrow-cosmic">OUR LEGACY</span><h2>A LEGACY OF <em>innovation.</em></h2><p>ENVISION advances ideas from curiosity to working prototypes across six open challenge domains.</p><div className="chips"><span>#ENVISION</span><span>#TechAlfa2</span><span>#CodeForSimples</span></div></section>
+    <section className="cfs-section"><div className="community-portrait"><span>CFS</span></div><div><span className="eyebrow-cosmic">WELCOME TO</span><h2>Code For Simples</h2><p>A student community focused on practical learning, shared knowledge, and meaningful technology.</p><div className="badges"><span>COMMUNITY DRIVEN</span><span>STUDENT LED</span></div></div></section>
+    <section className="vision-grid"><article><span>01</span><h2>Vision</h2><p>Make innovation accessible, collaborative, and impact-driven for every student participant.</p></article><article><span>02</span><h2>Mission</h2><p>Create a disciplined festival where ideas become prototypes and teams grow through real challenges.</p></article></section>
+    <section className="people-section"><span className="eyebrow-cosmic">GUIDED BY VISION</span><h2>DRIVEN BY PURPOSE</h2><div className="person-grid">{['Lekh Tembhare','Sarvar Gonarkar','To Be Announced'].map((name,i)=><article key={name+i}><div className="portrait-placeholder">{name.split(' ').map(v=>v[0]).join('').slice(0,2)}</div><h3>{name}</h3><p>{i===0?'Vice President, Code For Simples':i===1?'President, Code For Simples':'Designation To Be Announced'}</p></article>)}</div></section>
+    <section className="final-cta"><span>THE FUTURE BEGINS WITH AN</span><h2><em>idea.</em></h2><button className="gold-button" onClick={openRegistration}>REGISTER NOW <ArrowRight/></button></section>
+  </div>
+}
