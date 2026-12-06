@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { House, Info, Handshake, Images, Users, Mail, Bot, Camera, Play, Link, Share2, Globe2, X, Send, Menu, Maximize2, Minimize2 } from 'lucide-react'
 import { socialLinks } from '../config/social'
-import { FEST_NAME, TAGLINE } from '../config/event'
+import { EVENT_YEAR, FEST_NAME, ORGANIZER_SHORT, TAGLINE, VENUE } from '../config/event'
 
 const links = [
   [ '/', 'Home', House ], ['/about','About',Info], ['/sponsors','Sponsors',Handshake],
@@ -23,7 +23,7 @@ export function ChatPanel({ close }) {
       setMessages(v=>[...v,{role:'assistant',text:'To Be Announced — contact the coordinator.'}])
     }
   }
-  return <div className="chat-panel" role="dialog" aria-label="TechAlfa 2.0 chat"><div className="chat-head"><span><Bot size={18}/> TECHALFA GUIDE</span><button onClick={close} aria-label="Close chat"><X/></button></div><div className="chat-messages">{messages.map((m,i)=><p className={m.role} key={i}>{m.text}</p>)}</div><div className="suggestions">{['How to register?','Schedule','Prize pool'].map(s=><button key={s} onClick={()=>send(s)}>{s}</button>)}</div><form className="chat-form" onSubmit={e=>{e.preventDefault();send()}}><input aria-label="Chat message" value={input} onChange={e=>setInput(e.target.value)} placeholder="Ask ENVISION…"/><button aria-label="Send message"><Send size={17}/></button></form></div>
+  return <div className="chat-panel" role="dialog" aria-label="TechAlfa 2.0 chat"><div className="chat-head"><span><img src="/assets/techalfa-mark.png" alt=""/> TECHALFA GUIDE</span><button onClick={close} aria-label="Close chat"><X/></button></div><div className="chat-messages">{messages.map((m,i)=><p className={m.role} key={i}>{m.text}</p>)}</div><div className="suggestions">{['How to register?','Schedule','Prize pool'].map(s=><button key={s} onClick={()=>send(s)}>{s}</button>)}</div><form className="chat-form" onSubmit={e=>{e.preventDefault();send()}}><input aria-label="Chat message" value={input} onChange={e=>setInput(e.target.value)} placeholder="Ask ENVISION…"/><button aria-label="Send message"><Send size={17}/></button></form></div>
 }
 
 export default function Layout({ children }) {
@@ -36,7 +36,7 @@ export default function Layout({ children }) {
     <div className="cosmic-shell">
       <div className="cosmos-bg" aria-hidden="true"><div className="nebula"/><div className="dust"/></div>
       <header className="topbar">
-        <NavLink className="brand-cosmic" to="/" aria-label="TechAlfa 2.0 home"><span className="brand-glyph">TA</span><span>TECHALFA 2.0<small>{TAGLINE}</small></span></NavLink>
+        <NavLink className="brand-cosmic" to="/" aria-label="TechAlfa 2.0 home"><img className="brand-mark" src="/assets/techalfa-mark.png" alt=""/><span>TECHALFA 2.0<small>{TAGLINE}</small></span></NavLink>
         <nav className="top-links" aria-label="Primary navigation"><button onClick={()=>navigate('/workshop')}>WORKSHOP</button><button onClick={()=>navigate('/events')}>ENVISION</button></nav>
         <button className="fullscreen-button" onClick={toggleFullscreen} aria-label={fullscreen?'Exit fullscreen':'Enter fullscreen'}>{fullscreen?<Minimize2/>:<Maximize2/>}</button>
         <button className="mobile-menu" onClick={()=>setMenu(v=>!v)} aria-label="Toggle menu" aria-expanded={menu}><Menu/></button>
@@ -51,7 +51,7 @@ export default function Layout({ children }) {
       </aside>
       {chat&&<ChatPanel close={()=>setChat(false)}/>}
       <main className="page-main">{children}</main>
-      <footer className="cosmic-footer">© 2027 TechAlfa 2.0 • Ramdeobaba University, Nagpur • Organized by Code For Simples Community</footer>
+      <footer className="cosmic-footer"><img src="/assets/techalfa-mark.png" alt=""/><span>© {EVENT_YEAR} TechAlfa 2.0 • {VENUE} • Organized by {ORGANIZER_SHORT}</span></footer>
     </div>
   )
 }

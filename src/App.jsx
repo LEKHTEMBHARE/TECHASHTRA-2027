@@ -2,7 +2,6 @@ import { lazy, Suspense, useState } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import Layout from './components/Layout'
-import Loader from './components/Loader'
 import Home from './pages/Home'
 import About from './pages/About'
 import Sponsors from './pages/Sponsors'
@@ -43,7 +42,6 @@ export default function App() {
   const [registration, setRegistration] = useState(null)
   return (
     <BrowserRouter>
-      <Loader/>
       <Layout openRegistration={() => setRegistration('chooser')}>
         <RoutedPages openRegistration={() => setRegistration(true)}/>
       </Layout>

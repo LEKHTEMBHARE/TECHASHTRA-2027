@@ -1,7 +1,9 @@
 export const FEST_NAME = 'TechAlfa 2.0'
 export const TAGLINE = 'Think Beyond. Build Beyond.'
 export const DATES = '29–31 Jan 2027'
+export const EVENT_YEAR = 2027
 export const VENUE = 'Ramdeobaba University, Nagpur'
+export const ORGANIZER_SHORT = 'TechAlfa India'
 export const EVENT_START_ISO = '2027-01-29T09:00:00+05:30'
 export const PRIZE_POOL = 100000
 export const PRIZE_SPLIT = [50000, 30000, 10000, 6000, 4000]

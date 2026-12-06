@@ -369,6 +369,7 @@ export default function RegistrationModal({ close }) {
         ) : (
           <>
             <div className="modal-head">
+              <img className="registration-brand-mark" src="/assets/techalfa-mark.png" alt="TechAlfa globe"/>
               <span className="eyebrow">ENVISION · TEAM REGISTRATION</span>
               <h2 id="registration-title">{stepNames[step - 1]}</h2>
               <p>Complete each step to register your team of 1–5 students.</p>
